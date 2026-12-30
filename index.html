@@ -39,7 +39,8 @@ async function renderFiles(){let list=document.getElementById('fileList');if(!li
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function showTab(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('hidden',x.id!==id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='calendar')renderCalendar();if(id==='files')renderFiles()}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));\ndocument.getElementById('filePicker').addEventListener('change',e=>addUploadedFiles(e.target.files));
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+document.getElementById('filePicker').addEventListener('change',e=>addUploadedFiles(e.target.files));
 function addTask(){let v=document.getElementById('taskText').value.trim();if(v){data.tasks.push({text:v,done:false});document.getElementById('taskText').value='';save()}}
 function addSubject(){let v=document.getElementById('subjectText').value.trim();if(v&&!data.subjects.includes(v)){data.subjects.push(v);document.getElementById('subjectText').value='';save()}}
 function renameSubject(i){let v=prompt('Rename this class:',data.subjects[i]);if(v&&v.trim()){data.subjects[i]=v.trim();save()}}
